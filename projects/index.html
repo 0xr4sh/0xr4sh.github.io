@@ -27,21 +27,21 @@
 /* Layout concept: a 1997 browser window floating over a slowly falling starfield;
    cold phosphor blue for links, one signal red for whatever is "live". */
 :root {
-  --space: #010007;
-  --ink: #e6e3fb;
-  --dim: #9d98c9;
-  --signal: #ff5fa6;
-  --cold: #9cbcff;
-  --violet: #c6a3ff;
-  --rule: #40307f;
-  --paper: rgba(3, 1, 13, 0.80);
-  --chrome: #c7c3d6;
-  --chrome-hi: #ffffff;
-  --chrome-mid: #8a85a3;
-  --chrome-lo: #3f3a5c;
-  --chrome-ink: #0a0a12;
-  --title-a: #1c0a5e;
-  --title-b: #7152d6;
+  --space: #000500;
+  --ink: #d8ffd1;
+  --dim: #66b85c;
+  --signal: #39ff14;
+  --cold: #9eff8a;
+  --violet: #5ce645;
+  --rule: #1d6614;
+  --paper: rgba(1, 8, 1, 0.86);
+  --chrome: #bfc7bf;
+  --chrome-hi: #f2faf2;
+  --chrome-mid: #7a877a;
+  --chrome-lo: #2d3b2d;
+  --chrome-ink: #050d05;
+  --title-a: #0d4206;
+  --title-b: #228f14;
   --f-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --f-disp: "VT323", "Courier New", monospace;
   --f-body: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
@@ -79,7 +79,7 @@ body {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
     repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 2px 3px),
-    radial-gradient(ellipse at 50% 30%, rgba(120,80,220,0.14), rgba(0,0,0,0) 60%);
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--violet) 14%, transparent), rgba(0,0,0,0) 60%);
 }
 
 /* ---------- browser window ---------- */
@@ -88,7 +88,7 @@ body {
   max-width: 980px; margin: 0 auto;
   background: var(--chrome);
   border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
-  box-shadow: 0 0 0 1px #000, 0 18px 60px rgba(0,0,0,0.7), 0 0 80px rgba(140,90,255,0.20);
+  box-shadow: 0 0 0 1px #000, 0 18px 60px rgba(0,0,0,0.7), 0 0 80px color-mix(in srgb, var(--violet) 24%, transparent);
   color: var(--chrome-ink);
   font-family: var(--f-ui);
 }
@@ -205,8 +205,8 @@ a:visited { color: var(--violet); }
 a:hover { color: #fff; background: var(--signal); text-decoration: none; }
 code, pre { font-family: var(--f-body); font-size: 12.5px; }
 pre {
-  margin: 8px 0 12px; padding: 10px 12px; overflow-x: auto; background: #04010d;
-  border: 1px solid var(--rule); color: #d8d2ff;
+  margin: 8px 0 12px; padding: 10px 12px; overflow-x: auto; background: color-mix(in srgb, var(--space) 85%, #000);
+  border: 1px solid var(--rule); color: var(--ink);
 }
 .scroller { overflow-x: auto; }
 
@@ -663,7 +663,7 @@ input[type="text"], input[type="search"], textarea { cursor: url("data:image/svg
 .btn88 { transition: transform .12s, box-shadow .12s, filter .12s; }
 a.btn88:hover { transform: translateY(-2px) skew(-4deg); filter: invert(1) hue-rotate(180deg); box-shadow: 0 0 14px rgba(255, 95, 166, .7); }
 .window::before { content: ""; position: absolute; inset: -3px; z-index: -1; pointer-events: none;
-  background: linear-gradient(120deg, #ff5fa6, #9cbcff, #c6a3ff); opacity: .2; filter: blur(16px); animation: halo 6s ease-in-out infinite; }
+  background: linear-gradient(120deg, var(--signal), var(--cold), var(--violet)); opacity: .2; filter: blur(16px); animation: halo 6s ease-in-out infinite; }
 @keyframes halo { 0%, 100% { opacity: .16; } 50% { opacity: .3; } }
 .titlebar { position: relative; overflow: hidden; }
 .titlebar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 80px; left: -100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: sweep 6s ease-in-out infinite; }
@@ -682,7 +682,7 @@ h1::after { content: ""; display: block; height: 3px; margin-top: 8px; max-width
 .topic:hover { box-shadow: 0 0 12px rgba(156, 188, 255, .4); }
 .node:hover .orb { transform: scale(1.07); box-shadow: 0 0 34px rgba(198, 163, 255, .6); }
 .floor { position: fixed; left: -30%; right: -30%; bottom: 0; height: 38vh; z-index: 0; pointer-events: none; opacity: .28;
-  background: repeating-linear-gradient(90deg, rgba(198,163,255,.9) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, rgba(198,163,255,.9) 0 1px, transparent 1px 40px);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--violet) 90%, transparent) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, color-mix(in srgb, var(--violet) 90%, transparent) 0 1px, transparent 1px 40px);
   transform: perspective(300px) rotateX(62deg); transform-origin: 50% 100%; animation: floor 4s linear infinite;
   -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); }
 @keyframes floor { to { background-position: 0 40px, 0 40px; } }
@@ -792,7 +792,7 @@ html.skin-space .floor { display: none; }
 .sp-planet::after { content: ""; position: absolute; left: -30%; right: -30%; top: 42%; height: 16%; border-radius: 50%; border: 3px solid rgba(255, 217, 240, .55); transform: rotate(-14deg); box-shadow: 0 0 16px rgba(255, 140, 210, .5); }
 @keyframes planetfloat { to { transform: translate(-3vw, 4vh) rotate(6deg); } }
 html.skin-space .window { background: rgba(8, 5, 32, .46); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); border: 1px solid rgba(156, 188, 255, .5); border-radius: 18px; overflow: hidden;
-  box-shadow: 0 0 50px rgba(111, 179, 255, .28), inset 0 0 50px rgba(140, 90, 255, .14); animation: winfloat 9s ease-in-out infinite alternate; }
+  box-shadow: 0 0 50px color-mix(in srgb, var(--cold) 28%, transparent), inset 0 0 50px color-mix(in srgb, var(--violet) 14%, transparent); animation: winfloat 9s ease-in-out infinite alternate; }
 @keyframes winfloat { to { translate: 0 -8px; } }
 html.skin-space .window::before, html.skin-space .titlebar, html.skin-space .menubar { display: none; }
 html.skin-space .toolbar, html.skin-space .locbar, html.skin-space .player, html.skin-space .status { background: transparent; border-color: rgba(156, 188, 255, .25); }
@@ -997,23 +997,23 @@ html.skin-retro .rip { border-radius: 0; }
 /* --- 0xR4sh content tweaks --- */
 .tagline { color: var(--dim); margin: 0 0 10px; font-size: 13px; }
 .pillrow { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 14px; }
-.pill { border:1px solid var(--rule); padding:4px 10px; color:var(--dim); background:rgba(16,10,42,.55); font-size:12px; }
+.pill { border:1px solid var(--rule); padding:4px 10px; color:var(--dim); background:color-mix(in srgb, var(--rule) 22%, rgba(0,0,0,0.45)); font-size:12px; }
 .ctarow { display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 6px; align-items:center; }
 .cta { display:inline-block; padding:7px 14px; border:2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi); background:var(--chrome); color:var(--chrome-ink); text-decoration:none; font: 12px/1 var(--f-ui); cursor:pointer; }
 .cta:hover { background:#d8d5e4; color:#000; }
-.cta.primary { background: linear-gradient(#7a5ae0,#2a1470); color:#fff; border-color:#a88af0 #1a0c4a #1a0c4a #a88af0; text-shadow:1px 1px #000; }
+.cta.primary { background: linear-gradient(var(--title-b), var(--title-a)); color:#fff; border-color:var(--violet) var(--chrome-lo) var(--chrome-lo) var(--violet); text-shadow:1px 1px #000; }
 .cta.primary:hover { filter:brightness(1.1); color:#fff; }
 .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; margin: 10px 0 16px; }
-.card { border:1px solid var(--rule); background: rgba(16,10,42,.55); padding:12px 14px; min-width:0; }
+.card { border:1px solid var(--rule); background: color-mix(in srgb, var(--rule) 22%, rgba(0,0,0,0.45)); padding:12px 14px; min-width:0; }
 .card h3 { margin:0 0 6px; font:400 24px/1.1 var(--f-disp); color:#fff; letter-spacing:.04em; }
 .card h3 a { color:#fff; text-decoration:none; }
 .card h3 a:hover { color:var(--signal); background:transparent; }
 .card p { margin:0 0 8px; color:var(--dim); font-size:13px; max-width:none; }
 .meta-line { color: var(--signal); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
 .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.tag { font-size:11px; color:var(--cold); border:1px solid #3a2f73; padding:2px 6px; background:rgba(30,20,70,.6); }
+.tag { font-size:11px; color:var(--cold); border:1px solid var(--rule); padding:2px 6px; background:color-mix(in srgb, var(--rule) 32%, rgba(0,0,0,0.5)); }
 .skillcols { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:14px; margin:10px 0; }
-.skillbox { border:1px solid var(--rule); background:rgba(16,10,42,.55); padding:10px 12px; min-width:0; }
+.skillbox { border:1px solid var(--rule); background:color-mix(in srgb, var(--rule) 22%, rgba(0,0,0,0.45)); padding:10px 12px; min-width:0; }
 .skillbox h3 { margin:0 0 8px; font:400 22px/1 var(--f-disp); color:var(--cold); letter-spacing:.05em; }
 .skillbox ul { list-style:none; padding:0; margin:0; }
 .skillbox li { padding:3px 0; color:var(--ink); font-size:13px; }
@@ -1024,11 +1024,11 @@ html.skin-retro .rip { border-radius: 0; }
 .twhat h3 { margin:0; font:400 24px/1.1 var(--f-disp); color:#fff; }
 .twhat p { margin:4px 0 0; color:var(--dim); font-size:13px; max-width:none; }
 .contactgrid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:10px; margin:12px 0; }
-.contactcard { display:block; border:1px solid var(--rule); background:rgba(16,10,42,.55); padding:12px 14px; text-decoration:none; color:var(--ink); min-width:0; }
-.contactcard:hover { background:rgba(60,30,100,.45); color:#fff; }
+.contactcard { display:block; border:1px solid var(--rule); background:color-mix(in srgb, var(--rule) 22%, rgba(0,0,0,0.45)); padding:12px 14px; text-decoration:none; color:var(--ink); min-width:0; }
+.contactcard:hover { background:color-mix(in srgb, var(--rule) 45%, rgba(0,0,0,0.45)); color:#fff; }
 .contactcard .k { color:var(--signal); font-size:11px; letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:4px; }
 .contactcard .v { color:var(--cold); word-break:break-word; font-size:13px; }
-.notice { border:1px dashed var(--violet); background:rgba(100,60,200,.12); padding:10px 12px; margin:12px 0; color:var(--dim); font-size:13px; }
+.notice { border:1px dashed var(--violet); background:color-mix(in srgb, var(--violet) 12%, transparent); padding:10px 12px; margin:12px 0; color:var(--dim); font-size:13px; }
 .footerbar { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 12px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .statusbar { display:flex; justify-content:space-between; gap:10px; padding:4px 8px; font:11px/1.4 var(--f-ui); color:var(--chrome-ink); border-top:1px solid var(--chrome-mid); background:var(--chrome); margin:0 2px 2px; }
 .statusbar .sig b { color:#0a7a2a; font-weight:700; }
@@ -1077,7 +1077,8 @@ body { overflow-y: auto !important; }
   <div class="menubar"><span aria-hidden="true">File</span><span aria-hidden="true">Edit</span><span aria-hidden="true">View</span><span aria-hidden="true">Go</span>
     <span><button type="button" id="m-bm" aria-haspopup="true" aria-expanded="false">Bookmarks</button>
       <div class="pop" id="pop-bm" hidden>
-        <a href="../index.html">About</a>
+        <a href="../index.html">Home</a>
+        <a href="../about/index.html">About</a>
         <a href="../projects/index.html">Projects</a>
         <a href="../writeups/index.html">Writeups</a>
         <a href="../notes/index.html">Notes</a>
@@ -1088,7 +1089,7 @@ body { overflow-y: auto !important; }
         <a href="https://linkedin.com/in/rachid-chokrani/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://app.hackthebox.com/users/3997830" target="_blank" rel="noopener">Hack The Box</a>
         <a href="https://tryhackme.com/p/0xR4sh" target="_blank" rel="noopener">TryHackMe</a>
-        <a href="https://0xr4sh.vercel.app/CV_Rachid_Chokrani.pdf" target="_blank" rel="noopener">CV / Resume</a>
+        <a href="../CV_Rachid_Chokrani.pdf" download>CV / Resume</a>
       </div></span>
     <span aria-hidden="true">Options</span><span aria-hidden="true">Directory</span><span aria-hidden="true">Window</span>
     <span><button type="button" id="m-help" aria-haspopup="true" aria-expanded="false">Help</button>
@@ -1105,7 +1106,7 @@ body { overflow-y: auto !important; }
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l7-7 7 7M5 9v8h10V9"/></svg>Home
     </a>
     <div class="tsep" aria-hidden="true"></div>
-    <a class="tb" href="../index.html">
+    <a class="tb" href="../about/index.html">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 17c.8-4 3-5.5 6.5-5.5s5.7 1.5 6.5 5.5"/></svg>About
     </a>
     <a class="tb" href="../projects/index.html" aria-current="page">
@@ -1126,6 +1127,9 @@ body { overflow-y: auto !important; }
     <button class="tb" id="b-music" type="button" aria-pressed="false" title="Toggle music">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5v8M14 4v9M8 5l6-1M5 13a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0M11 13a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></svg>Music
     </button>
+    <button class="tb" id="b-theme" type="button" title="Switch color palette">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 4a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Color
+    </button>
     <div class="throbber" id="throbber" aria-hidden="true" title="signal"></div>
   </nav>
 
@@ -1137,28 +1141,25 @@ body { overflow-y: auto !important; }
       <h1>Projects</h1>
       <p class="sub">ls -la ~/projects/ &nbsp;—&nbsp; things I build, break, and learn from.</p>
       <hr>
-      <div class="notice">
-        This directory is set up for your projects. Swap the placeholder cards with your real repos/tools (name, description, stack, and GitHub/demo link).
-      </div>
       <div class="cards">
-        <div class="card">
-          <div class="meta-line">Security / Tooling</div>
-          <h3><a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">Project Slot #01</a></h3>
-          <p>Describe a security tool or script: the problem it solves, how it works, and what you learned.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Security</span><span class="tag">CLI</span></div>
-        </div>
-        <div class="card">
-          <div class="meta-line">Web / App</div>
-          <h3><a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">Project Slot #02</a></h3>
-          <p>A web/app project. Mention auth, API work, deployment, or hardening decisions.</p>
-          <div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div>
-        </div>
-        <div class="card">
-          <div class="meta-line">Lab / Infrastructure</div>
-          <h3><a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">Project Slot #03</a></h3>
-          <p>Lab setup, monitoring stack, or defensive infrastructure project (Wazuh/ELK/Suricata, etc.).</p>
-          <div class="tags"><span class="tag">Docker</span><span class="tag">Wazuh</span><span class="tag">Linux</span></div>
-        </div>
+        <article class="card">
+          <div class="meta-line">Network Security · Lab</div>
+          <h3><a href="https://0xr4sh.vercel.app/projects/dos-dns-spoofing-presentation" target="_blank" rel="noopener">Virtualized DoS &amp; DNS/ARP Spoofing Attack Lab</a></h3>
+          <p>OCP internship · ENSIASD Taroudant — Slowloris DoS and DNS/ARP spoofing with defensive controls.</p>
+          <div class="tags"><span class="tag">Slowloris DoS</span><span class="tag">DNS/ARP Spoofing</span><span class="tag">Network Defense</span></div>
+        </article>
+        <article class="card">
+          <div class="meta-line">Application Security · Audit</div>
+          <h3><a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">Safe Shelter Connect — Comparative Security Audit</a></h3>
+          <p>Personal project · ENSIASD Taroudant — AI-assisted and human code compared through a practical security audit.</p>
+          <div class="tags"><span class="tag">AppSec</span><span class="tag">Security Audit</span><span class="tag">Code Review</span></div>
+        </article>
+        <article class="card">
+          <div class="meta-line">Cryptography · Engineering</div>
+          <h3><a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">Symmetric Cryptographic Algorithms for Network Security</a></h3>
+          <p>PFE · EST Safi — AES in CTR mode with secure key establishment and network analysis.</p>
+          <div class="tags"><span class="tag">AES-CTR</span><span class="tag">Cryptography</span><span class="tag">Network Analysis</span></div>
+        </article>
       </div>
       <p class="sub">More on <a href="https://github.com/R4ch1d0x" target="_blank" rel="noopener">github.com/R4ch1d0x</a>.</p>
     </section>
@@ -1256,6 +1257,82 @@ body { overflow-y: auto !important; }
 
   var sig = document.getElementById('sig');
   var sigs = ['█████░','████░░','██████','███░░░','█████░','██████'];
+  
+  var THEMES = [
+    {
+      id: 'matrix', name: 'Matrix Acid Lime',
+      vars: {
+        '--space': '#000500', '--ink': '#d8ffd1', '--dim': '#66b85c',
+        '--signal': '#39ff14', '--cold': '#9eff8a', '--violet': '#5ce645',
+        '--rule': '#1d6614', '--paper': 'rgba(1, 8, 1, 0.86)',
+        '--chrome': '#bfc7bf', '--chrome-hi': '#f2faf2', '--chrome-mid': '#7a877a',
+        '--chrome-lo': '#2d3b2d', '--chrome-ink': '#050d05',
+        '--title-a': '#0d4206', '--title-b': '#228f14'
+      }
+    },
+    {
+      id: 'cosmic', name: 'Cosmic Violet',
+      vars: {
+        '--space': '#010007', '--ink': '#e6e3fb', '--dim': '#9d98c9',
+        '--signal': '#ff5fa6', '--cold': '#9cbcff', '--violet': '#c6a3ff',
+        '--rule': '#40307f', '--paper': 'rgba(3, 1, 13, 0.80)',
+        '--chrome': '#c7c3d6', '--chrome-hi': '#ffffff', '--chrome-mid': '#8a85a3',
+        '--chrome-lo': '#3f3a5c', '--chrome-ink': '#0a0a12',
+        '--title-a': '#1c0a5e', '--title-b': '#7152d6'
+      }
+    },
+    {
+      id: 'crimson', name: 'Crimson Redteam',
+      vars: {
+        '--space': '#080305', '--ink': '#f5e4e8', '--dim': '#b58a95',
+        '--signal': '#ff3355', '--cold': '#ff99aa', '--violet': '#e06688',
+        '--rule': '#6b1d2e', '--paper': 'rgba(14, 4, 7, 0.86)',
+        '--chrome': '#ccc2c5', '--chrome-hi': '#ffffff', '--chrome-mid': '#917f85',
+        '--chrome-lo': '#4a2b34', '--chrome-ink': '#140509',
+        '--title-a': '#5c091c', '--title-b': '#b81d40'
+      }
+    },
+    {
+      id: 'cyber', name: 'Cyber Ice',
+      vars: {
+        '--space': '#020712', '--ink': '#e0f4ff', '--dim': '#7da8cc',
+        '--signal': '#00e5ff', '--cold': '#80d8ff', '--violet': '#64b5f6',
+        '--rule': '#1b4973', '--paper': 'rgba(3, 12, 24, 0.86)',
+        '--chrome': '#c5d1de', '--chrome-hi': '#ffffff', '--chrome-mid': '#7f93a8',
+        '--chrome-lo': '#33485e', '--chrome-ink': '#06101c',
+        '--title-a': '#0a3366', '--title-b': '#1c75bc'
+      }
+    },
+    {
+      id: 'blood', name: 'Blood & Gold',
+      vars: {
+        '--space': '#0f0305', '--ink': '#f7ece1', '--dim': '#b8948a',
+        '--signal': '#ffd700', '--cold': '#ff4d4d', '--violet': '#e6a800',
+        '--rule': '#61181e', '--paper': 'rgba(20, 5, 8, 0.88)',
+        '--chrome': '#d1c2bd', '--chrome-hi': '#fff7f2', '--chrome-mid': '#947d77',
+        '--chrome-lo': '#4a2926', '--chrome-ink': '#140406',
+        '--title-a': '#59080f', '--title-b': '#a67c00'
+      }
+    }
+  ];
+  var tIdx = 0;
+  function applyTheme(i, announce) {
+    tIdx = (i + THEMES.length) % THEMES.length;
+    var t = THEMES[tIdx];
+    Object.keys(t.vars).forEach(function (k) { root.style.setProperty(k, t.vars[k]); });
+    try { localStorage.setItem('0xr4sh_palette', t.id); } catch (e) {}
+    var bTheme = document.getElementById('b-theme');
+    if (bTheme) bTheme.title = 'Color: ' + t.name + ' (click to switch)';
+    if (announce && status) status.textContent = 'Color: ' + t.name;
+  }
+  try {
+    var saved = localStorage.getItem('0xr4sh_palette');
+    var found = THEMES.findIndex(function (x) { return x.id === saved; });
+    applyTheme(found >= 0 ? found : 0, false);
+  } catch (e) { applyTheme(0, false); }
+  var bThemeBtn = document.getElementById('b-theme');
+  if (bThemeBtn) bThemeBtn.addEventListener('click', function () { applyTheme(tIdx + 1, true); });
+
   var si=0; setInterval(function(){ si=(si+1)%sigs.length; sig.textContent=sigs[si]; }, 900);
 })();
 </script>
