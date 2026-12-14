@@ -1098,3 +1098,23 @@ html, * {
 .ff-grid { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; margin-top: 8px; }
 .ff-art { color: var(--cold); white-space: pre; }
 .ff-info { white-space: pre; min-width: 0; }
+
+/* ---------- 404 dial-up error dialog ---------- */
+.dialog {
+  max-width: 520px; margin: 18px 0; background: var(--chrome); color: var(--chrome-ink);
+  border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  font-family: var(--f-ui);
+}
+.dialog-head {
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: #fff; font-weight: 700; font-size: 12px; padding: 3px 8px;
+}
+.dialog-body { padding: 14px; font-size: 13px; line-height: 1.5; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dialog .dbtn {
+  display: inline-block; padding: 5px 12px; text-decoration: none;
+  background: var(--chrome); color: var(--chrome-ink); font: 700 12px var(--f-ui);
+  border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+}
+.dialog .dbtn.pri { background: var(--signal); color: #020802; }
+.dialog .dbtn:hover { filter: brightness(1.08); background: var(--cold); color: #020802; }

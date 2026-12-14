@@ -230,24 +230,56 @@
   var si = 0;
   setInterval(function () { si = (si + 1) % sigs.length; sig.textContent = sigs[si]; }, 900);
 
-  // Instant content-only page navigation (works on both http/https and file://)
+  // Instant content-only page navigation with clean extensionless URLs on http/https
   var PAGES = window.__PAGES__ || null;
   var isHttp = (window.location.protocol === 'http:' || window.location.protocol === 'https:');
   var initialHref = window.location.href;
   var rootBase = isHttp ? new URL(prefix || './', initialHref).href : '';
+
+  function routeToCleanPath(routeKey) {
+    if (routeKey === 'index.html') return '';
+    if (routeKey.endsWith('/index.html')) return routeKey.slice(0, -'/index.html'.length);
+    if (routeKey.endsWith('.html')) return routeKey.slice(0, -'.html'.length);
+    return routeKey;
+  }
+
+  function resolveRouteKey(rawPath) {
+    if (!PAGES) return null;
+    var clean = (rawPath || '').split('#')[0].split('?')[0];
+    clean = clean.replace(/^\/+|\/+$/g, '');
+    if (clean === '' || clean === 'index.html') return 'index.html';
+    if (PAGES[clean]) return clean;
+    if (PAGES[clean + '/index.html']) return clean + '/index.html';
+    if (PAGES[clean + '.html']) return clean + '.html';
+    return null;
+  }
+
+  function routeToUrl(routeKey) {
+    if (!isHttp) return prefix + routeKey;
+    var clean = routeToCleanPath(routeKey);
+    return clean ? new URL(clean, rootBase).href : rootBase;
+  }
 
   if (isHttp) {
     try {
       win.querySelectorAll('.toolbar a, .menubar a').forEach(function (a) {
         var raw = a.getAttribute('href');
         if (raw && !raw.startsWith('http') && !raw.startsWith('mailto:') && !raw.startsWith('#')) {
-          a.setAttribute('href', new URL(raw, initialHref).href);
+          var abs = new URL(raw, initialHref).href;
+          if (abs.startsWith(rootBase)) {
+            var rk = resolveRouteKey(abs.slice(rootBase.length));
+            if (rk) {
+              a.setAttribute('data-route', rk);
+              a.setAttribute('href', routeToUrl(rk));
+              return;
+            }
+          }
+          a.setAttribute('href', abs);
         }
       });
     } catch (e) {}
   }
 
-  // Tag chrome links with their canonical route key in PAGES
   function tagRouteLinks(container) {
     if (!PAGES) return;
     container.querySelectorAll('a[href]').forEach(function (a) {
@@ -260,18 +292,20 @@
           var u = new URL(raw);
           if (u.origin !== window.location.origin) return;
           var rel = u.href.startsWith(rootBase) ? u.href.slice(rootBase.length) : '';
-          rel = rel.split('#')[0].split('?')[0];
-          if (rel === '' || rel === '/') rel = 'index.html';
-          if (PAGES[rel]) a.setAttribute('data-route', rel);
+          var rk = resolveRouteKey(rel);
+          if (rk) {
+            a.setAttribute('data-route', rk);
+            a.setAttribute('href', routeToUrl(rk));
+          }
         } catch (e) {}
         return;
       }
-      // Root-relative path (from PAGES) or prefix-relative path (from chrome)
       var clean = raw.split('#')[0].split('?')[0];
       if (prefix && clean.startsWith(prefix)) clean = clean.slice(prefix.length);
-      if (PAGES[clean]) {
-        a.setAttribute('data-route', clean);
-        a.setAttribute('href', isHttp ? new URL(clean, rootBase).href : (prefix + clean));
+      var rk = resolveRouteKey(clean);
+      if (rk) {
+        a.setAttribute('data-route', rk);
+        a.setAttribute('href', routeToUrl(rk));
       } else if (clean.endsWith('.pdf') || clean.startsWith('assets/')) {
         a.setAttribute('href', isHttp ? new URL(clean, rootBase).href : (prefix + clean));
       }
@@ -299,16 +333,12 @@
 
   function routeToHash(routeKey) {
     if (routeKey === 'index.html') return '#home';
-    return '#' + routeKey.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+    return '#' + routeToCleanPath(routeKey);
   }
 
   function hashToRoute(h) {
     if (!h || h === '#' || h === '#home') return 'index.html';
-    var clean = h.replace(/^#/, '');
-    if (PAGES[clean]) return clean;
-    if (PAGES[clean + '/index.html']) return clean + '/index.html';
-    if (PAGES[clean + '.html']) return clean + '.html';
-    return null;
+    return resolveRouteKey(h.replace(/^#/, ''));
   }
 
   function updateNavCurrent(pageKey) {
@@ -330,7 +360,7 @@
 
     if (push) {
       if (isHttp) {
-        history.pushState({ route: routeKey }, '', new URL(routeKey, rootBase).href);
+        history.pushState({ route: routeKey }, '', routeToUrl(routeKey));
       } else {
         var nextHash = routeToHash(routeKey);
         if (window.location.hash !== nextHash) window.location.hash = nextHash;
@@ -373,13 +403,22 @@
   });
 
   if (isHttp) {
+    // Strip .html / index.html on initial load without reloading
+    var initRel = initialHref.startsWith(rootBase) ? initialHref.slice(rootBase.length) : '';
+    var initRk = resolveRouteKey(initRel);
+    if (initRk) {
+      var cleanUrl = routeToUrl(initRk);
+      if (window.location.href.split('#')[0] !== cleanUrl) {
+        history.replaceState({ route: initRk }, '', cleanUrl + window.location.hash);
+      }
+    }
+
     window.addEventListener('popstate', function () {
       if (!PAGES) return;
       var href = window.location.href;
       var rel = href.startsWith(rootBase) ? href.slice(rootBase.length) : '';
-      rel = rel.split('#')[0].split('?')[0];
-      if (rel === '' || rel === '/') rel = 'index.html';
-      if (PAGES[rel]) renderRoute(rel, false);
+      var rk = resolveRouteKey(rel);
+      if (rk) renderRoute(rk, false);
     });
   } else {
     window.addEventListener('hashchange', function () {

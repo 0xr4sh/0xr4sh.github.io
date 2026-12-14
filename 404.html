@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-root="/" data-page="404" data-title="Netscape - [0xR4sh: 404 ERR_NO_CARRIER]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="404 - Document not found on 0xR4sh.">
+<meta name="theme-color" content="#000500">
+<title>0xR4sh // 404 Signal Lost</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <main class="page" id="page">
+    <section>
+      <p class="meta-line">HTTP 404 // NO CARRIER</p>
+      <h1>404: SIGNAL LOST.</h1>
+      <p class="sub">The document you requested could not be located on this node. Either the packet dropped or the route never existed.</p>
+      <div class="dialog">
+        <div class="dialog-head">Netscape Error — Document Not Found</div>
+        <div class="dialog-body">
+          <strong>Warning:</strong> Unable to locate remote resource.<br>
+          Check the URL path or return to a verified route on <code>0xR4sh</code>.
+          <div class="dialog-actions">
+            <a class="dbtn pri" href="index.html">← cd ~ (Home)</a>
+            <a class="dbtn" href="writeups/index.html">Writeups</a>
+            <a class="dbtn" href="notes/index.html">Notes</a>
+            <a class="dbtn" href="contact/index.html">Contact</a>
+          </div>
+        </div>
+      </div>
+      <pre><span style="color:var(--signal)">ATDT 0xR4sh</span>
+CONNECT 33600
+GET <span id="missing-path">/unknown/path</span> HTTP/1.1  ->  404 NOT FOUND
+NO CARRIER</pre>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var el = document.getElementById('missing-path');
+      if (el && window.location && window.location.pathname) {
+        el.textContent = window.location.pathname;
+      }
+    })();
+  </script>
+  <script src="/assets/pages.js"></script>
+  <script src="/assets/shell.js"></script>
+</body>
+</html>
