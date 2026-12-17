@@ -15,6 +15,11 @@
     l.rel = 'stylesheet';
     l.href = base + 'assets/site.css?v=6';
     document.head.appendChild(l);
+    var f = document.createElement('link');
+    f.rel = 'icon';
+    f.type = 'image/png';
+    f.href = base + 'favicon.png';
+    document.head.appendChild(f);
   })();
 </script>
 </head>
