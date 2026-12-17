@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Rachid Chokrani (0xR4sh) - Cybersecurity engineering student portfolio. Projects, writeups, notes, and contact.">
+<meta name="description" content="Rachid Chokrani (0xR4sh) - Cybersecurity engineering student portfolio. Projects, writeups, skills, and contact.">
 <meta name="theme-color" content="#000500">
 <title>0xR4sh // Writeups</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 </head>
 <body>
   <main class="page" id="page">
@@ -19,6 +19,18 @@
 
       <h2>Hack The Box</h2>
       <div class="cards">
+        <article class="card">
+          <div class="meta-line">HTB · Windows · AD</div>
+          <h3><a href="htb/darkness-writeup.html">HTB: Darkness</a></h3>
+          <p>Anonymous LDAP/DNS enum → TeamCity unauth RCE (CVE-2026-63077) → AD CS "Certighost" (CVE-2026-54121) forged DC cert → DCSync.</p>
+          <div class="tags"><span class="tag">TeamCity RCE</span><span class="tag">Certighost</span><span class="tag">DCSync</span></div>
+        </article>
+        <article class="card">
+          <div class="meta-line">HTB · Linux</div>
+          <h3><a href="htb/connected-writeup.html">HTB: Connected</a></h3>
+          <p>FreePBX 16.0.40.7 RCE (CVE-2025-57819) foothold as asterisk, then incron + writable DAHDI init.conf privilege escalation to root.</p>
+          <div class="tags"><span class="tag">CVE-2025-57819</span><span class="tag">incron</span><span class="tag">DAHDI PrivEsc</span></div>
+        </article>
         <article class="card">
           <div class="meta-line">HTB · Easy · Windows</div>
           <h3><a href="htb/touch-writeup.html">HTB: Touch</a></h3>
@@ -52,7 +64,7 @@
       
     </section>
   </main>
-  <script src="../assets/pages.js"></script>
-  <script src="../assets/shell.js"></script>
+  <script src="../assets/pages.js?v=6"></script>
+  <script src="../assets/shell.js?v=6"></script>
 </body>
 </html>
